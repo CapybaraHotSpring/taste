@@ -58,4 +58,62 @@ $('grid').innerHTML=rows.map(({w,a})=>`<article class="card"><a class="image" hr
 Object.keys(guides).forEach(name=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{current=name;render()};$('filters').appendChild(b)});
 $('search').addEventListener('input',render);render();
 Promise.all(works.map(get)).then(result=>{data=result.filter(Boolean);if(data.length){const h=$('heroimg');h.src=image(data[0].a);h.alt=data[0].w[2];h.hidden=false}render()});
+;
+(()=> {
+const library=document.createElement('section'); library.id='library'; library.className='wrap';
+library.innerHTML=`<style>#library{padding:70px 0}#library .libtop{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:24px 0}#library label{display:grid;gap:5px;font-size:13px}#library input,#library select,#library button,#lib-view button{font:inherit;padding:10px 14px;border:1px solid #879b95;background:transparent;color:inherit}#library button,#lib-view button{cursor:pointer}#library .libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:25px}#library .libcard{border-top:1px solid #879b95;padding-top:10px;min-width:0}#library .libcard button{border:0;padding:0;width:100%;text-align:left}#library .libcard img{width:100%;height:220px;object-fit:contain;background:#d7ddd5}#library .libcard h3{font-size:17px;margin:10px 0 3px}#library .libcard p{font-size:13px;margin:4px 0;color:#566862}#library .libpages{display:flex;gap:12px;align-items:center;margin:30px 0}#lib-view{max-width:min(900px,95vw);max-height:92vh;border:0;background:#f4f1e9;color:#263b38;padding:22px}#lib-view::backdrop{background:#132726cc}#lib-view img{display:block;max-width:100%;max-height:65vh;margin:auto}#lib-view .viewhead{display:flex;justify-content:space-between;gap:20px}</style>
+<p class="eyebrow">THE COLLECTION / 馆藏探索</p><h2>馆藏探索</h2><p>浏览芝加哥艺术博物馆的公版馆藏图像。这里不是世界全部画作；名称与资料以馆方原文为准。</p>
+<form class="libtop" id="lib-form"><label>类型<select id="lib-type"><option value="Painting">绘画</option><option value="Print">版画</option><option value="Drawing">素描</option></select></label>
+<label>风格<select id="lib-style"><option value="">所有风格</option><option value="Impressionism">印象派</option><option value="Post-Impressionism">后印象派</option><option value="Realism">写实</option><option value="Abstract">抽象</option></select></label>
+<label>搜索<input id="lib-search" placeholder="例如 Monet 或 莫奈"></label><button type="submit">搜索</button></form>
+<p>可搜索馆方英文作品名、艺术家名，也支持常见中文人名。风格筛选依据馆方标签，未标注的作品可能不在其中。</p>
+<p id="lib-status" role="status">正在加载馆藏…</p><div class="libgrid" id="lib-grid"></div>
+<div class="libpages"><button id="lib-prev">上一页</button><span id="lib-page"></span><button id="lib-next">下一页</button></div>
+<dialog id="lib-view"><div class="viewhead"><h3 id="lib-title"></h3><button id="lib-close">关闭</button></div><img id="lib-img"><p id="lib-info"></p><a id="lib-source" target="_blank" rel="noopener">查看馆方资料 →</a></dialog>`;
+document.getElementById('gallery').before(library);
+document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.href='#library');
+const $=s=>library.querySelector(s), grid=$('#lib-grid'), msg=$('#lib-status'), view=$('#lib-view');
+let page=1,pages=1,seq=0;
+const names={'莫奈':'Monet','梵高':'van Gogh','塞尚':'Cezanne','修拉':'Seurat','葛饰北斋':'Hokusai','康定斯基':'Kandinsky'};
+const image=(w,n)=>'https://www.artic.edu/iiif/2/'+encodeURIComponent(w.image_id)+'/full/'+n+',/0/default.jpg';
+function show(w){
+$('#lib-title').textContent=w.title||'无题'; $('#lib-info').textContent=[w.artist_title,w.date_display].filter(Boolean).join(' · ');
+$('#lib-img').src=image(w,1200); $('#lib-img').alt=w.title||''; $('#lib-source').href='https://www.artic.edu/artworks/'+encodeURIComponent(w.id);
+view.showModal();
+}
+$('#lib-close').onclick=()=>view.close();
+function card(w){
+const c=document.createElement('article'),b=document.createElement('button'),i=new Image(),h=document.createElement('h3'),p=document.createElement('p');
+c.className='libcard'; b.type='button'; i.loading='lazy'; i.src=image(w,400); i.alt=w.title||'';
+h.textContent=w.title||'无题'; p.textContent=[w.artist_title,w.date_display].filter(Boolean).join(' · ');
+b.append(i,h,p); b.onclick=()=>show(w); c.append(b); grid.append(c);
+}
+function qurl(){
+const p=new URLSearchParams({fields:'id,title,artist_title,date_display,image_id,is_public_domain',limit:24,page}),k='query[bool][must]';
+p.set(k+'[0][term][is_public_domain]','true');
+p.set(k+'[1][match][artwork_type_title]',$('#lib-type').value);
+p.set(k+'[2][exists][field]','image_id');
+let n=3,s=$('#lib-style').value,q=$('#lib-search').value.trim();
+if(s){p.set(k+'['+n+'][match][style_titles]',s);n++;}
+if(q){const t=k+'['+n+'][multi_match]';p.set(t+'[query]',names[q]||q);p.set(t+'[fields][0]','title');p.set(t+'[fields][1]','artist_title');}
+return 'https://api.artic.edu/api/v1/artworks/search?'+p;
+}
+async function load(){
+const ticket=++seq; msg.textContent='正在加载馆藏…'; grid.replaceChildren();
+$('#lib-prev').disabled=true; $('#lib-next').disabled=true; $('#lib-page').textContent='';
+try{
+const r=await fetch(qurl()); if(!r.ok)throw Error(); const j=await r.json();
+if(ticket!==seq)return; pages=Math.max(1,j.pagination.total_pages||1);
+msg.textContent='共 '+j.pagination.total+' 件符合条件的馆藏';
+$('#lib-page').textContent=j.pagination.total?'第 '+page+' / '+pages+' 页':'无结果';
+$('#lib-prev').disabled=page<=1; $('#lib-next').disabled=page>=pages;
+j.data.filter(w=>w.is_public_domain&&w.image_id).forEach(card);
+}catch(e){if(ticket===seq){msg.textContent='暂时无法加载，请重试或缩小搜索范围。';$('#lib-prev').disabled=page<=1;}}
+}
+$('#lib-form').onsubmit=e=>{e.preventDefault();page=1;load();};
+$('#lib-type').onchange=$('#lib-style').onchange=()=>{page=1;load();};
+$('#lib-prev').onclick=()=>{if(page>1){page--;load();library.scrollIntoView();}};
+$('#lib-next').onclick=()=>{if(page<pages){page++;load();library.scrollIntoView();}};
+load();
+})();
 </script></body></html>
