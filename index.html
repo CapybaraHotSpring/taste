@@ -8,16 +8,52 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .section-head{border-top:1px solid var(--ink);padding-top:25px}h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0}.controls{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin:30px 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button,.search{border:1px solid #aebbb1;border-radius:99px;background:transparent;padding:9px 15px;color:var(--ink)}button{cursor:pointer}.filters button[aria-pressed=true]{background:var(--ink);color:white}
 .guide{background:var(--soft);padding:18px;border-left:3px solid #819789}.status,.meta{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;margin:22px 0 80px}.card{border-top:1px solid var(--ink);padding-top:12px}.image{height:280px;background:#e6e9df;display:flex;align-items:center;justify-content:center}.image img{width:100%;height:100%;object-fit:contain}.tag{color:var(--accent);font:700 .75rem Arial;margin:16px 0 4px}.card h3{margin:0;font-size:1.4rem}.look{font-size:.95rem}
 .practice{background:var(--ink);color:#f7f4e9;padding:65px 7%}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.step{border-top:1px solid #8fa69b}footer{padding:35px 7%;color:var(--muted)}@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}nav{gap:12px}}
+select,textarea{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{flex-wrap:wrap;justify-content:flex-end}
+#library{padding:28px 0 60px;scroll-margin-top:18px}
+#library .libtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:24px 0}
+#library .libtop label{display:grid;gap:5px;font-size:.86rem;min-width:0}
+#library select,#library input[type=search],#library button,#lib-view button,.references button{font:inherit;padding:9px 12px;border:1px solid #879b95;background:transparent;color:inherit;border-radius:2px;min-width:0}
+#library .libtop select,#library .libtop input{width:100%;background:#faf8f1}
+#library button[type=submit],.references #ref-copy{background:var(--ink);color:var(--paper)}
+button:disabled{cursor:not-allowed;opacity:.45}
+.lib-guide p{margin:0 0 8px;font-size:.94rem}.lib-guide p:last-child{margin-bottom:0}
+.lib-summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#library .libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:28px 24px}
+#library .libcard{border-top:1px solid #879b95;padding-top:10px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:stretch}
+#library .lib-open{border:0;padding:0;width:100%;text-align:left;background:transparent}
+#library .libcard img{width:100%;height:220px;object-fit:contain;background:#d7ddd5;display:block}
+#library .libcard h3{font-size:1.05rem;line-height:1.4;margin:10px 0 3px}
+#library .libcard p{font-size:.84rem;margin:4px 0;color:#566862}
+#library .libcard a,.references li a{font-size:.88rem}
+.ref-check,#library .ref-check{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;cursor:pointer;margin:10px 0;color:var(--ink);padding:5px 0}
+.ref-check input{accent-color:var(--accent);width:1.12rem;height:1.12rem;flex:none;margin:4px 0 0}
+#library .libpages{display:flex;gap:12px;align-items:center;justify-content:center;margin:30px 0;flex-wrap:wrap}
+#lib-view{width:min(900px,94vw);max-height:92vh;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:22px;overflow:auto}
+#lib-view::backdrop{background:#132726cc}
+#lib-view img{display:block;max-width:100%;max-height:65vh;margin:12px auto}
+#lib-view .viewhead{display:flex;justify-content:space-between;align-items:start;gap:20px}
+#lib-view h3{margin:0;overflow-wrap:anywhere}.lib-details{font-size:.9rem;margin:10px 0}.lib-details dt{font-weight:bold}.lib-details dd{margin:0 0 7px;color:var(--muted);overflow-wrap:anywhere}
+.references{padding-bottom:60px;margin-top:10px;scroll-margin-top:18px}
+.ref-count{font-size:1.05rem;color:var(--muted);font-weight:normal}
+.ref-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.ref-list{padding:0;list-style:none;margin:14px 0 22px;display:grid;gap:0}
+.ref-list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start;overflow-wrap:anywhere}
+.ref-list li p{margin:3px 0;font-size:.86rem}.ref-list li button{flex:none}
+.ref-export-label{font-size:.9rem;font-weight:bold}.references textarea{display:block;width:100%;resize:vertical;padding:12px;border:1px solid #aebbb1;background:#faf8f1;font:inherit;font-size:.9rem;margin-top:6px}
+.card .lib-record{font-size:.84rem;color:var(--muted);margin:4px 0}
+@media(max-width:820px){#library .libtop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#library .libtop{grid-template-columns:1fr}header{gap:12px;align-items:flex-start}nav{font-size:.8rem;gap:7px 12px}.libpages{font-size:.9rem}.ref-list li{gap:8px}}
 </style></head>
-<body><header><a class="brand" href="#">TASTE<span>.</span></a><nav aria-label="主导航"><a href="#gallery">看画</a><a href="#practice">练习观察</a><a href="#about">来源</a></nav></header><main><div class="wrap">
+<body><header><a class="brand" href="#">TASTE<span>.</span></a><nav aria-label="主导航"><a href="#gallery">看画</a><a href="#references">参考清单（<span id="ref-nav-count">0</span>）</a><a href="#practice">练习观察</a><a href="#about">来源</a></nav></header><main><div class="wrap">
 <section class="hero"><div><div class="eyebrow">A visual library · 从零开始</div><h1>慢慢看，<br><em>找到你的眼光。</em></h1><p class="lead">从一幅画开始，留意色彩、形状与光。这里不是标准答案，而是一组可以反复观看、比较与表达的起点。</p></div>
-<div class="hero-aside"><img id="heroimg" hidden alt="精选作品局部" style="width:100%;height:170px;object-fit:cover"><strong>先看，再命名</strong><p>每次挑一幅：什么先吸引了你？哪些颜色、线条或空间关系让你喜欢它？再看看风格名称与提示。</p><a href="#gallery">开始看画 ↓</a></div></section>
-<section id="gallery"><div class="section-head"><div class="eyebrow">01 / The collection</div><h2>一幅一幅看</h2><p>选择风格，比较作品。分类是入门线索，不是唯一解释。</p></div>
-<div class="controls"><div class="filters" id="filters" aria-label="风格筛选"></div><label>搜索作品或艺术家<br><input class="search" id="search" type="search" placeholder="如 莫奈、色彩、睡莲"></label></div><div class="guide" id="guide"></div><p class="status" id="status" role="status">正在加载馆藏…</p><div class="grid" id="grid"></div></section></div>
+<div class="hero-aside"><img id="heroimg" hidden alt="精选作品局部" style="width:100%;height:170px;object-fit:cover"><strong>先看，再命名</strong><p>每次挑一幅：什么先吸引了你？哪些颜色、线条或空间关系让你喜欢它？再核对馆方标签、媒材和观察提示。</p><a href="#gallery">开始看画 ↓</a></div></section>
+<section id="gallery"><div class="section-head"><div class="eyebrow">01 / The collection</div><h2>一幅一幅看 · 精选导览</h2><p>选择原有精选导览主题，比较作品。这里的主题与观察提示是编辑导览，不是馆方风格分类；馆方字段另行列出。</p></div>
+<div class="controls"><div class="filters" id="filters" aria-label="精选导览主题筛选"></div><label>搜索作品或艺术家<br><input class="search" id="search" type="search" placeholder="如 莫奈、色彩、睡莲"></label></div><div class="guide" id="guide"></div><p class="status" id="status" role="status">正在加载馆藏…</p><div class="grid" id="grid"></div></section></div>
 <section id="practice" class="practice"><div class="eyebrow" style="color:#e5a190">02 / Practice</div><h2>把观察带回游戏</h2><p>拿一张喜欢的游戏截图做同样的练习。这里展示的是馆藏，而不是游戏素材。</p><div class="steps">
 <div class="step"><b>01 / 色彩</b><h3>找三种主色</h3><p>先看大面积的颜色，再找最醒目的小色块。冷暖、明暗或饱和度怎样制造对比？</p></div><div class="step"><b>02 / 构图</b><h3>顺着视线走</h3><p>遮住细节看大形：视线先落在哪里？前景、远景如何引导你？可试着比较《神奈川冲浪里》和游戏截图。</p></div>
 <div class="step"><b>03 / 表达</b><h3>把喜欢说具体</h3><p>试着说：“我喜欢低饱和的蓝绿，加上一点暖色焦点。”若换成强对比或几何形状，气氛会怎样变化？</p></div></div></section></main>
-<footer id="about"><strong>TASTE · 慢慢看画</strong><p>作品图像与馆藏信息来自 <a href="https://www.artic.edu/collection" target="_blank" rel="noopener">芝加哥艺术博物馆</a>。只展示馆方标为公共领域且提供图像的作品；每件可打开原馆藏页核对。分类与提示是入门导览。</p></footer>
+<footer id="about"><strong>TASTE · 慢慢看画</strong><p>作品图像与馆藏信息来自 <a href="https://www.artic.edu/collection" target="_blank" rel="noopener">芝加哥艺术博物馆</a>。只展示馆方标为公共领域且提供图像的作品；每件可打开原馆藏页核对。精选主题与提示是入门导览；馆藏分类与资料取自馆方 <a href="https://api.artic.edu/docs/" target="_blank" rel="noopener">开放 API</a>，未注明的字段不会被推断。</p></footer>
 <script>
 const works=[
 [16568,'印象派','睡莲','莫奈','看水面上色块与倒影怎样交融。','monet','water lilies'],
@@ -36,11 +72,84 @@ const guides={'全部':'从颜色、线条与构图入手，再比较不同风�
 '浮世绘':'日本木版画常有清晰轮廓和大色面。看线条如何组织动势。','浪漫主义':'风景中的光、尺度与气氛引出情感。留意前后层次。','抽象':'形状、线条和色彩可以成为主角；不必先找具体物体。','城市风景':'18世纪城市视景常用透视组织建筑。观察近大远小。'};
 const $=id=>document.getElementById(id);
 const norm=s=>String(s||'').toLowerCase().replace(/[’']/g,'');
-const esc=s=>{const d=document.createElement('span');d.textContent=s??'';return d.innerHTML};
 const image=a=>'https://www.artic.edu/iiif/2/'+encodeURIComponent(a.image_id)+'/full/843,/0/default.jpg';
+// 馆方字段；不根据图片、艺术家或作品名推断风格和媒材。
+const ART_FIELDS='id,title,artist_title,artist_display,date_display,date_start,image_id,is_public_domain,artwork_type_title,style_title,style_titles,medium_display,technique_titles';
+const ART_ROOT='https://api.artic.edu/api/v1/artworks';
+const artURL=id=>'https://www.artic.edu/artworks/'+encodeURIComponent(id);
+const words=(...values)=>[...new Set(values.flat().filter(s=>typeof s==='string'&&s.trim()).map(s=>s.trim()))];
+const styleText=w=>words(w.style_title,w.style_titles||[]).join(' / ')||'未注明';
+const mediumText=w=>words(w.medium_display).join(' / ')||'未注明';
+const techniqueText=w=>words(w.technique_titles||[]).join(' / ')||'未注明';
+const artistText=w=>words(w.artist_title||w.artist_display).join(' / ')||'未注明';
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function sourceLink(w){const a=el('a','查看馆方资料 ↗');a.href=artURL(w.id);a.target='_blank';a.rel='noopener';return a}
+function apiURL(payload){return ART_ROOT+'/search?'+new URLSearchParams({params:JSON.stringify(payload)})}
+async function requestJSON(url,signal){
+ const r=await fetch(url,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r.json();
+}
+const references=(()=>{
+ const key='taste.references.v1', items=new Map();
+ let storageOK=true;
+ const section=el('section',null,'references section-head');section.id='references';
+ section.innerHTML='<div class="eyebrow">MY REFERENCES / 我的灵感</div><h2>我的参考清单 <span id="ref-count" class="ref-count"></span></h2><p>勾选喜欢的作品，集中比较。复制清单后，可把作品链接和馆方记录交给生成工具，再补充你喜欢的色彩、构图、线条和用途。</p><div class="ref-tools"><button type="button" id="ref-copy">复制参考清单</button><span class="status" id="ref-storage"></span></div><p id="ref-message" class="status" role="status" aria-live="polite"></p><ul id="ref-list" class="ref-list"></ul><label for="ref-export" class="ref-export-label">参考清单（可手动复制）</label><textarea id="ref-export" readonly rows="5" aria-label="可复制的参考清单"></textarea><p class="status">仅保存勾选时的馆方资料到当前浏览器，不上传、不调用 AI。换浏览器、文件路径或清除浏览器数据后，清单可能不保留；建议复制备份。</p>';
+ $('gallery').after(section);
+ const get=id=>section.querySelector('#'+id);
+ function restore(){
+  try{
+   const raw=JSON.parse(localStorage.getItem(key)||'[]');
+   if(!Array.isArray(raw))throw Error('invalid list');
+   const restored=new Map();for(const w of raw){if(w&&Number.isSafeInteger(w.id)&&w.id>0)restored.set(w.id,w)}
+   items.clear();for(const [id,w] of restored)items.set(id,w);storageOK=true;
+  }catch{storageOK=false}
+ }
+ function snapshot(w){
+  return {id:w.id,title:w.title||'无题',artist_title:w.artist_title||null,artist_display:w.artist_display||null,date_display:w.date_display||null,style_title:w.style_title||null,style_titles:words(w.style_titles||[]),medium_display:w.medium_display||null,technique_titles:words(w.technique_titles||[])}
+ }
+ function save(){
+  try{localStorage.setItem(key,JSON.stringify([...items.values()]));storageOK=true}
+  catch{storageOK=false}
+ }
+ function syncChecks(){
+  document.querySelectorAll('input[data-ref-id]').forEach(cb=>{cb.checked=items.has(Number(cb.dataset.refId))});
+ }
+ function renderList(){
+  $('ref-nav-count').textContent=String(items.size);
+  get('ref-count').textContent='（'+items.size+'）';
+  get('ref-storage').textContent=storageOK?'已启用本机保存':'浏览器无法访问本机存储，暂仅保留于本次页面，请复制备份。';
+  get('ref-copy').disabled=!items.size;
+  const list=get('ref-list');list.replaceChildren();
+  for(const w of items.values()){
+   const li=el('li'),body=el('div'),title=el('strong',w.title||'无题'),meta=el('p',artistText(w)+' · '+(w.date_display||'年代未注明'),'meta');
+   body.append(title,meta,el('p','风格/流派标签：'+styleText(w),'meta'),el('p','媒材：'+mediumText(w),'meta'),el('p','技法标签：'+techniqueText(w),'meta'),sourceLink(w));
+   const b=el('button','移除');b.type='button';b.setAttribute('aria-label','移除 '+(w.title||'无题'));b.onclick=()=>{items.delete(w.id);save();renderList();get('ref-message').textContent='已移除 '+(w.title||'无题')};
+   li.append(body,b);list.append(li);
+  }
+  if(!items.size)list.append(el('li','还没有选中的作品。去画库勾选“加入参考清单”。','meta'));
+  get('ref-export').value=[...items.values()].map((w,i)=>[
+    (i+1)+'. '+(w.title||'无题'),'作者：'+artistText(w),'馆方链接：'+artURL(w.id),'风格/流派（馆方标签）：'+styleText(w),'媒材（馆方原文）：'+mediumText(w),'技法（馆方标签）：'+techniqueText(w)
+  ].join('\n')).join('\n\n');
+  syncChecks();
+ }
+ function check(w){
+  const label=el('label',null,'ref-check'),cb=el('input');cb.type='checkbox';cb.dataset.refId=String(w.id);cb.checked=items.has(w.id);
+  cb.setAttribute('aria-label','加入参考清单：'+(w.title||'无题'));
+  cb.onchange=()=>{if(cb.checked)items.set(w.id,snapshot(w));else items.delete(w.id);save();renderList();get('ref-message').textContent=(cb.checked?'已加入 ':'已移除 ')+(w.title||'无题')};
+  label.append(cb,document.createTextNode('加入参考清单'));return label
+ }
+ get('ref-copy').onclick=async()=>{
+  const area=get('ref-export');if(!items.size)return;
+  try{await navigator.clipboard.writeText(area.value);get('ref-message').textContent='已复制 '+items.size+' 件作品。';return}catch{}
+  area.focus();area.select();let ok=false;try{ok=document.execCommand('copy')}catch{}
+  get('ref-message').textContent=ok?'已复制 '+items.size+' 件作品。':'无法自动复制，已选中清单，请按 Ctrl+C（Mac：Command+C）。';
+ };
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null){restore();renderList()}});
+ restore();renderList();return {check};
+})();
+
 let current='全部',data=null;
 async function get(w){try{
-const fields='id,title,artist_title,date_display,image_id,is_public_domain,artwork_type_title',root='https://api.artic.edu/api/v1/artworks';
+const fields=ART_FIELDS,root=ART_ROOT;
 const path=typeof w[0]==='number'?'/'+w[0]+'?fields='+fields:'/search?q='+encodeURIComponent(w[0])+'&fields='+fields+'&limit=20';
 const r=await fetch(root+path,{signal:AbortSignal.timeout(15000)});if(!r.ok)return null;let a=(await r.json()).data;
 const ok=x=>x&&x.is_public_domain&&x.image_id&&norm(x.artist_title).includes(w[5])&&norm(x.title).includes(norm(typeof w[0]==='number'?w[6]:w[0]))&&(!w[7]||x.artwork_type_title===w[7]);
@@ -52,100 +161,170 @@ for(const b of $('filters').children){b.hidden=!!data&&b.textContent!=='全部'&
 $('guide').textContent=current+' · '+guides[current];if(!data)return;
 const q=norm($('search').value.trim()),rows=data.filter(({w,a})=>(current==='全部'||w[1]===current)&&norm([...w,a.title,a.artist_title].join(' ')).includes(q));
 $('status').textContent=data.length?`找到 ${rows.length} 幅作品${rows.length?'':'。试试其他关键词或分类'}`:'暂时无法加载作品，请检查网络后刷新页面。';
-$('grid').innerHTML=rows.map(({w,a})=>`<article class="card"><a class="image" href="https://www.artic.edu/artworks/${a.id}" target="_blank" rel="noopener"><img loading="lazy" src="${image(a)}" alt="${esc(w[2])}"></a>
-<div class="tag">${esc(w[1])}</div><h3>${esc(w[2])}</h3><p class="meta">${esc(w[3])} · ${esc(a.date_display)}</p><p class="look">观察：${esc(w[4])}</p><a href="https://www.artic.edu/artworks/${a.id}" target="_blank" rel="noopener">查看馆藏 ↗</a></article>`).join('');
+$('grid').replaceChildren(...rows.map(({w,a})=>{
+ const card=el('article',null,'card'),link=el('a',null,'image'),img=new Image();
+ link.href=artURL(a.id);link.target='_blank';link.rel='noopener';img.loading='lazy';img.src=image(a);img.alt=w[2];link.append(img);
+ card.append(link,el('div','导览主题：'+w[1],'tag'),el('h3',w[2]),el('p',w[3]+' · '+(a.date_display||'年代未注明'),'meta'),el('p','观察：'+w[4],'look'),el('p','馆方风格：'+styleText(a),'lib-record'),el('p','馆方媒材：'+mediumText(a),'lib-record'),references.check(a),sourceLink(a));return card;
+}));
 }
 Object.keys(guides).forEach(name=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>{current=name;render()};$('filters').appendChild(b)});
 $('search').addEventListener('input',render);render();
 Promise.all(works.map(get)).then(result=>{data=result.filter(Boolean);if(data.length){const h=$('heroimg');h.src=image(data[0].a);h.alt=data[0].w[2];h.hidden=false}render()});
-;
-(()=> {
-const library=document.createElement('section'); library.id='library'; library.className='wrap';
-library.innerHTML=`<style>#library{padding:70px 0}#library .libtop{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:24px 0}#library label{display:grid;gap:5px;font-size:13px}#library input,#library select,#library button,#lib-view button{font:inherit;padding:10px 14px;border:1px solid #879b95;background:transparent;color:inherit}#library button,#lib-view button{cursor:pointer}#library .libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:25px}#library .libcard{border-top:1px solid #879b95;padding-top:10px;min-width:0}#library .libcard button{border:0;padding:0;width:100%;text-align:left}#library .libcard img{width:100%;height:220px;object-fit:contain;background:#d7ddd5}#library .libcard h3{font-size:17px;margin:10px 0 3px}#library .libcard p{font-size:13px;margin:4px 0;color:#566862}#library .libpages{display:flex;gap:12px;align-items:center;margin:30px 0}#lib-view{max-width:min(900px,95vw);max-height:92vh;border:0;background:#f4f1e9;color:#263b38;padding:22px}#lib-view::backdrop{background:#132726cc}#lib-view img{display:block;max-width:100%;max-height:65vh;margin:auto}#lib-view .viewhead{display:flex;justify-content:space-between;gap:20px}</style>
-<p class="eyebrow">THE COLLECTION / 馆藏探索</p><h2>馆藏探索</h2><p>浏览芝加哥艺术博物馆的公版馆藏图像。这里不是世界全部画作；名称与资料以馆方原文为准。</p>
-<form class="libtop" id="lib-form"><label>类型<select id="lib-type"><option value="Painting">绘画</option><option value="Print">版画</option><option value="Drawing">素描</option></select></label>
-<label>风格<select id="lib-style"><option value="">所有风格</option><option value="Impressionism">印象派</option><option value="Post-Impressionism">后印象派</option><option value="Realism">写实</option><option value="Abstract">抽象</option></select></label>
-<label>搜索<input id="lib-search" placeholder="例如 Monet 或 莫奈"></label><button type="submit">搜索</button></form>
-<p>可搜索馆方英文作品名、艺术家名，也支持常见中文人名。风格筛选依据馆方标签，未标注的作品可能不在其中。</p>
-<p id="lib-status" role="status">正在加载馆藏…</p><div class="libgrid" id="lib-grid"></div>
-<div class="libpages"><button id="lib-prev">上一页</button><span id="lib-page"></span><button id="lib-next">下一页</button></div>
-<dialog id="lib-view"><div class="viewhead"><h3 id="lib-title"></h3><button id="lib-close">关闭</button></div><img id="lib-img"><p id="lib-info"></p><a id="lib-source" target="_blank" rel="noopener">查看馆方资料 →</a></dialog>`;
-document.getElementById('gallery').before(library);
+(()=>{
+const library=el('section',null,'taste-library');library.id='library';
+library.innerHTML=`
+<div class="section-head"><div class="eyebrow">THE COLLECTION / 馆藏探索</div><h2>馆藏探索</h2><p>浏览芝加哥艺术博物馆的公版馆藏图像。类型、年代、风格和媒材可以组合选择，找到适合当作游戏或其他创作参考的画。</p></div>
+<form class="libtop" id="lib-form">
+<label>作品类型<select id="lib-type"><option value="Painting">绘画（含微型画） · Painting</option><option value="Print">版画 · Print</option><option value="Drawing">素描/水彩（含建筑图） · Drawing</option><option value="">三种类型全部</option></select></label>
+<label>年代<select id="lib-era"><option value="">全部年代</option><option value="early">1700年以前</option><option value="18">1700—1799年</option><option value="late">1800年及以后</option><option value="unknown">年代未注明</option></select></label>
+<label>风格/流派（馆方标签）<select id="lib-style"><option value="">全部风格</option><option value="__missing__">未注明风格</option></select></label>
+<label>媒材/技法（关键词）<select id="lib-medium"></select></label>
+<label class="lib-search-label">搜索（标题、作者）<input type="search" id="lib-search" placeholder="例如 Monet 或 莫奈"></label>
+<button type="submit">搜索</button><button type="button" id="lib-reset">重置筛选</button>
+</form>
+<div class="guide lib-guide"><p><strong>风格/流派</strong> 是馆方的分类标签（也可能含时期、地域）；<strong>媒材/技法</strong> 是制作材料与方法，例如石墨、水彩和蚀刻。两者不是同一个概念。</p><p>风格按馆方标签精确匹配；媒材按馆方英文原文中的关键词匹配，混合媒材可命中多类，未覆盖的写法仍可在“全部媒材”中查看。输入后点击“搜索”，仅匹配作品名与作者，支持部分中文人名；本站不理解自由描述、不分析图片，也没有 AI 推荐。</p><p id="lib-style-status" class="status">正在读取全馆藏风格标签…</p></div>
+<p class="status">作品类型沿用原搜索覆盖范围（绘画含微型画，素描含水彩和建筑图）。按馆方最早创作年份划分年代。按馆藏 ID 连续浏览，不受普通深分页窗口限制；馆方资料更新可能改变结果。</p>
+<div class="lib-summary"><p id="lib-status" role="status" aria-live="polite">正在加载馆藏…</p><button type="button" id="lib-retry" hidden>重试</button></div>
+<div class="libgrid" id="lib-grid"></div><div class="libpages"><button type="button" id="lib-prev">上一页</button><span id="lib-page"></span><button type="button" id="lib-next">下一页</button></div>
+<dialog id="lib-view" aria-labelledby="lib-title"><div class="viewhead"><h3 id="lib-title"></h3><button type="button" id="lib-close">关闭</button></div><img id="lib-img" alt=""><p id="lib-info"></p><dl class="lib-details"><dt>风格/流派（馆方标签）</dt><dd id="lib-view-style"></dd><dt>媒材（馆方原文）</dt><dd id="lib-view-medium"></dd><dt>技法（馆方标签）</dt><dd id="lib-view-technique"></dd></dl><div id="lib-view-ref"></div><a id="lib-source" target="_blank" rel="noopener">查看馆方资料 →</a></dialog>`;
+$('gallery').before(library);
 document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.href='#library');
-const $=s=>library.querySelector(s), grid=$('#lib-grid'), msg=$('#lib-status'), view=$('#lib-view');
-let page=1,pages=1,seq=0;
-const names={'莫奈':'Monet','梵高':'van Gogh','塞尚':'Cezanne','修拉':'Seurat','葛饰北斋':'Hokusai','康定斯基':'Kandinsky'};
-const image=(w,n)=>'https://www.artic.edu/iiif/2/'+encodeURIComponent(w.image_id)+'/full/'+n+',/0/default.jpg';
+const L=s=>library.querySelector(s),grid=L('#lib-grid'),msg=L('#lib-status'),view=L('#lib-view');
+const PAGE_SIZE=24, TYPE_GROUPS={Painting:['Painting','Miniature Painting'],Print:['Print'],Drawing:['Drawing and Watercolor','Architectural Drawing','Drawing']}, TYPES=Object.values(TYPE_GROUPS).flat();
+const names={'莫奈':'Monet','梵高':'van Gogh','凡高':'van Gogh','塞尚':'Cezanne','修拉':'Seurat','葛饰北斋':'Hokusai','康定斯基':'Kandinsky','雷诺阿':'Renoir','卡萨特':'Cassatt','卡耶博特':'Caillebotte','卡纳莱托':'Canaletto'};
+const styleCN={'Impressionism':'印象派','Post-Impressionism':'后印象派','Realism':'写实主义','Abstract':'抽象','Abstract Art':'抽象艺术','Abstract Expressionism':'抽象表现主义','Abstraction':'抽象','Modernism':'现代主义','Renaissance':'文艺复兴','Baroque':'巴洛克','Rococo':'洛可可','Cubism':'立体主义','Surrealism':'超现实主义','Expressionism':'表现主义','Romanticism':'浪漫主义','romantic':'浪漫主义','Neoclassicism':'新古典主义','Barbizon School':'巴比松画派','Pointillism':'点彩主义','Ukiyo-e':'浮世绘','ukiyo-e':'浮世绘','Symbolism':'象征主义','Fauvism':'野兽派','Naturalism':'自然主义','Mannerism':'矫饰主义','Hudson River School':'哈德逊河画派','Pre-Raphaelite':'拉斐尔前派','Japanism':'日本主义','Art Nouveau':'新艺术运动'};
+const mediumGroups={
+ graphite:{label:'铅笔 / 石墨',terms:['pencil','graphite','black lead']},
+ oil:{label:'油画（油性颜料）',terms:['oil on','oil paint','oil painting','oil and','oil over','oil with','oil sketch','oil color','oil colour','oils']},
+ watercolor:{label:'水彩',terms:['watercolor','watercolour','water color','water colour','watercolors','watercolours']},
+ print:{label:'版画（印刷技法）',terms:['print','printing','printed','etching','engraving','lithograph','lithography','woodcut','woodblock','wood block','wood engraving','aquatint','drypoint','mezzotint','screenprint','screen print','silkscreen','serigraph','linocut','monotype','monoprint','stipple','intaglio','relief print','photogravure','collotype','pochoir']},
+ ink:{label:'墨 / 钢笔 / 笔墨',terms:['ink','pen and ink','brush and ink']},
+ charcoal:{label:'炭笔',terms:['charcoal']},
+ pastel:{label:'粉彩 / 蜡笔',terms:['pastel','crayon']},
+ gouache:{label:'水粉 / 不透明水彩',terms:['gouache','opaque watercolor','bodycolor','bodycolour']},
+ tempera:{label:'蛋彩 / 坦培拉',terms:['tempera']},
+ acrylic:{label:'丙烯',terms:['acrylic']},
+ chalk:{label:'粉笔',terms:['chalk']},
+ collage:{label:'拼贴',terms:['collage','pasted paper','cut paper']}
+};
+function addOption(select,value,label){const o=el('option',label);o.value=value;select.append(o)}
+const mediumSelect=L('#lib-medium');
+addOption(mediumSelect,'','全部媒材');
+for(const [id,g] of Object.entries(mediumGroups))addOption(mediumSelect,id,g.label);
+addOption(mediumSelect,'__missing__','未注明媒材');
+function baseFilters(type){
+ const typeValues=TYPE_GROUPS[type]||TYPES;
+ return [{term:{is_public_domain:true}},{exists:{field:'image_id'}},{terms:{'artwork_type_title.keyword':typeValues}}];
+}
+const styleSelect=L('#lib-style');
+function styleOptions(values,complete=false){
+ const v=styleSelect.value, available=new Set(values);
+ // Preserve the original four filter choices, even when a label has no current match.
+ values=words(values,['Impressionism','Post-Impressionism','Realism','Abstract']);
+ styleSelect.replaceChildren();addOption(styleSelect,'','全部风格');addOption(styleSelect,'__missing__','未注明风格');
+ const mapped=values.filter(k=>Object.hasOwn(styleCN,k)).sort((a,b)=>styleCN[a].localeCompare(styleCN[b],'zh-CN')||a.localeCompare(b));
+ const other=values.filter(k=>!Object.hasOwn(styleCN,k)).sort((a,b)=>a.localeCompare(b,'en'));
+ for(const [label,keys] of [['常见风格/流派',mapped],['其他馆方标签（含时期、地域）',other]]){
+  if(!keys.length)continue;const group=el('optgroup');group.label=label;
+  for(const k of keys)addOption(group,k,(styleCN[k]?styleCN[k]+' · '+k:k)+(complete&&!available.has(k)?'（本馆藏暂无此标签）':''));
+  styleSelect.append(group);
+ }
+ if(v&&!Array.from(styleSelect.options).some(o=>o.value===v))addOption(styleSelect,v,styleCN[v]?styleCN[v]+' · '+v:v);
+ styleSelect.value=v;
+}
+// 初始常见项仅作网络失败时的后备；真正完整选项来自整个三类型集合的馆方聚合。
+styleOptions(['Impressionism','Post-Impressionism','Realism','Abstract','Modernism','Renaissance','Baroque','Rococo','Cubism','romantic','Neoclassicism']);
+async function loadStyleOptions(){
+ const payload={query:{bool:{filter:baseFilters('')}},limit:1,fields:'id',aggs:{
+  styles:{terms:{field:'style_titles.keyword',size:1000}},
+  preferred:{terms:{field:'style_title.keyword',size:1000}}
+ }};
+ const status=L('#lib-style-status');
+ try{
+  const j=await requestJSON(apiURL(payload),AbortSignal.timeout(18000));
+  const groups=[j.aggregations?.styles,j.aggregations?.preferred];
+  if(groups.some(g=>!Array.isArray(g?.buckets)))throw Error('no aggregations');
+  const labels=words(...groups.map(g=>g.buckets.map(b=>b.key)));
+  const truncated=groups.some(g=>g.sum_other_doc_count!==0||g.doc_count_error_upper_bound!==0);
+  styleOptions(labels,!truncated);
+  status.textContent=truncated?'已读取 '+labels.length+' 个馆方标签；聚合可能未覆盖所有其他标签。':'已读取 '+labels.length+' 个馆方风格标签（整个三类型馆藏，不限当前页）。';
+ }catch{
+  status.textContent='未能读取全部馆方风格标签，暂提供常见选项。';
+  const retry=el('button','重试标签');retry.type='button';retry.onclick=()=>{status.textContent='正在读取全馆藏风格标签…';loadStyleOptions()};status.append(' ',retry);
+ }
+}
+function readFilters(){return {type:L('#lib-type').value,era:L('#lib-era').value,style:styleSelect.value,medium:mediumSelect.value,search:L('#lib-search').value.trim()}}
+function missing(fields){return {bool:{must_not:fields.map(field=>({exists:{field}}))}}}
+function alternatives(clauses){return {bool:{should:clauses,minimum_should_match:1}}}
+function buildQuery(f,cursor=0){
+ const clauses=baseFilters(f.type);
+ if(f.style==='__missing__')clauses.push(missing(['style_title','style_titles']));
+ else if(f.style)clauses.push(alternatives([{term:{'style_title.keyword':f.style}},{term:{'style_titles.keyword':f.style}}]));
+ if(f.medium==='__missing__')clauses.push(missing(['medium_display']));
+ else if(mediumGroups[f.medium])clauses.push({simple_query_string:{query:mediumGroups[f.medium].terms.map(term=>JSON.stringify(term)).join(' | '),fields:['medium_display'],default_operator:'or'}});
+ if(f.era==='early')clauses.push({range:{date_start:{lt:1700}}});
+ if(f.era==='18')clauses.push({range:{date_start:{gte:1700,lt:1800}}});
+ if(f.era==='late')clauses.push({range:{date_start:{gte:1800}}});
+ if(f.era==='unknown')clauses.push(missing(['date_start']));
+ if(f.search)clauses.push({multi_match:{query:Object.hasOwn(names,f.search)?names[f.search]:f.search,fields:['title','artist_title','artist_titles'],type:'cross_fields',operator:'and'}});
+ if(cursor)clauses.push({range:{id:{gt:cursor}}});
+ return {query:{bool:{filter:clauses}},sort:[{id:'asc'}],fields:ART_FIELDS,limit:PAGE_SIZE,page:1,track_total_hits:true};
+}
+let filters=readFilters(),page=1,cursors=[0],lastId=0,totalCount=0,countUncertain=false,nextAllowed=false,seq=0,controller=null,failed=null;
+const img=(w,n)=>'https://www.artic.edu/iiif/2/'+encodeURIComponent(w.image_id)+'/full/'+n+',/0/default.jpg';
 function show(w){
-$('#lib-title').textContent=w.title||'无题'; $('#lib-info').textContent=[w.artist_title,w.date_display].filter(Boolean).join(' · ');
-$('#lib-img').src=image(w,1200); $('#lib-img').alt=w.title||''; $('#lib-source').href='https://www.artic.edu/artworks/'+encodeURIComponent(w.id);
-view.showModal();
+ L('#lib-title').textContent=w.title||'无题';L('#lib-info').textContent=artistText(w)+' · '+(w.date_display||'年代未注明')+' · '+(w.artwork_type_title||'类型未注明');
+ L('#lib-img').src=img(w,1200);L('#lib-img').alt=w.title||'无题';
+ L('#lib-view-style').textContent=styleText(w);L('#lib-view-medium').textContent=mediumText(w);L('#lib-view-technique').textContent=techniqueText(w);
+ L('#lib-view-ref').replaceChildren(references.check(w));L('#lib-source').href=artURL(w.id);view.showModal();
 }
-$('#lib-close').onclick=()=>view.close();
+L('#lib-close').onclick=()=>view.close();
 function card(w){
-const c=document.createElement('article'),b=document.createElement('button'),i=new Image(),h=document.createElement('h3'),p=document.createElement('p');
-c.className='libcard'; b.type='button'; i.loading='lazy'; i.src=image(w,400); i.alt=w.title||'';
-h.textContent=w.title||'无题'; p.textContent=[w.artist_title,w.date_display].filter(Boolean).join(' · ');
-b.append(i,h,p); b.onclick=()=>show(w); c.append(b); grid.append(c);
+ const c=el('article',null,'libcard'),b=el('button',null,'lib-open'),i=new Image(),h=el('h3',w.title||'无题');
+ b.type='button';i.loading='lazy';i.src=img(w,400);i.alt=w.title||'无题';i.onerror=()=>{i.alt='图像暂时无法加载：'+(w.title||'无题')};
+ b.append(i,h);b.onclick=()=>show(w);c.append(b,el('p',artistText(w)+' · '+(w.date_display||'年代未注明'),'meta'),
+  el('p','风格：'+styleText(w),'lib-record'),el('p','媒材：'+mediumText(w),'lib-record'),references.check(w),sourceLink(w));return c
 }
-function qurl(){
-const p=new URLSearchParams({fields:'id,title,artist_title,date_display,image_id,is_public_domain',limit:24,page}),k='query[bool][must]';
-p.set(k+'[0][term][is_public_domain]','true');
-p.set(k+'[1][match][artwork_type_title]',$('#lib-type').value);
-p.set(k+'[2][exists][field]','image_id');
-let n=3,s=$('#lib-style').value,q=$('#lib-search').value.trim();
-if(s){p.set(k+'['+n+'][match][style_titles]',s);n++;}
-if(q){const t=k+'['+n+'][multi_match]';p.set(t+'[query]',names[q]||q);p.set(t+'[fields][0]','title');p.set(t+'[fields][1]','artist_title');}
-return 'https://api.artic.edu/api/v1/artworks/search?'+p;
+function setButtons(busy){
+ L('#lib-prev').disabled=busy||page<=1;L('#lib-next').disabled=busy||!nextAllowed;
 }
-async function load(){
-const ticket=++seq; msg.textContent='正在加载馆藏…'; grid.replaceChildren();
-$('#lib-prev').disabled=true; $('#lib-next').disabled=true; $('#lib-page').textContent='';
-try{
-const r=await fetch(qurl()); if(!r.ok)throw Error(); const j=await r.json();
-if(ticket!==seq)return; if(page===1)totalCount=j.pagination.total; lastId=j.data.length?j.data[j.data.length-1].id:0; pages=Math.max(1,page-1+(j.pagination.total_pages||1));
-msg.textContent='共 '+totalCount+' 件符合条件的馆藏';
-$('#lib-page').textContent=j.pagination.total?'第 '+page+' / '+pages+' 页':'无结果';
-$('#lib-prev').disabled=page<=1; $('#lib-next').disabled=page>=pages;
-j.data.filter(w=>w.is_public_domain&&w.image_id).forEach(card);
-}catch(e){if(ticket===seq){msg.textContent='暂时无法加载，请重试或缩小搜索范围。';$('#lib-prev').disabled=page<=1;}}
+async function load(target,scroll=false){
+ const ticket=++seq;controller?.abort();controller=new AbortController();const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(20000)]);
+ const cursor=cursors[target-1]??0;
+ msg.textContent='正在加载馆藏…';L('#lib-retry').hidden=true;setButtons(true);
+ try{
+  const j=await requestJSON(apiURL(buildQuery(filters,cursor)),signal);if(ticket!==seq)return;
+  if(!Array.isArray(j.data)||!Number.isSafeInteger(j.pagination?.total)||j.pagination.total<0)throw Error('invalid API payload');
+  // 若馆方返回违反查询条件的记录，不偷偷丢弃以免计数偏差。
+  const validTypes=TYPE_GROUPS[filters.type]||TYPES;
+  if(j.data.some((w,i)=>!w.is_public_domain||!w.image_id||!validTypes.includes(w.artwork_type_title)||!Number.isSafeInteger(w.id)||w.id<=(i?j.data[i-1].id:cursor)))throw Error('inconsistent API results');
+  const remaining=j.pagination.total;
+  if(j.data.length!==Math.min(PAGE_SIZE,remaining))throw Error('inconsistent API count');
+  const changed=target>1&&totalCount!==(target-1)*PAGE_SIZE+remaining;
+  if(target===1){totalCount=remaining;countUncertain=false}
+  else if(changed){totalCount=(target-1)*PAGE_SIZE+remaining;countUncertain=true}
+  page=target;lastId=j.data.length?j.data.at(-1).id:0;nextAllowed=!!lastId&&remaining>PAGE_SIZE;
+  grid.replaceChildren(...j.data.map(card));failed=null;
+  const totalPages=Math.max(page>1?page:0,Math.ceil(totalCount/PAGE_SIZE));
+  msg.textContent=(countUncertain?'约 ':'共 ')+totalCount.toLocaleString('zh-CN')+' 件符合条件的馆藏'+(countUncertain?'（馆方数量已变化，按游标估算；请重新搜索核对总数）':'')+(j.data.length?'':'。试试其他筛选条件。');
+  L('#lib-page').textContent=totalPages?'第 '+page+' / '+(countUncertain?'约 ':'')+totalPages+' 页 · 本页 '+j.data.length+' 件':'无结果';
+  setButtons(false);if(scroll)library.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){
+  if(ticket!==seq)return;failed={target,scroll};
+  msg.textContent='暂时无法加载馆藏（网络或馆方接口异常），请重试。'+(grid.children.length?'仍显示上一次成功加载的页面。':'');
+  L('#lib-retry').hidden=false;setButtons(false);
+ }
 }
-$('#lib-form').onsubmit=e=>{e.preventDefault();page=1;load();};
-$('#lib-type').onchange=$('#lib-style').onchange=()=>{page=1;load();};
-$('#lib-prev').onclick=()=>{if(page>1){page--;load().then(()=>library.scrollIntoView());}};
-$('#lib-next').onclick=()=>{if(page<pages){page++;load().then(()=>library.scrollIntoView());}};
-const eraLabel=document.createElement('label'),era=document.createElement('select');
-eraLabel.append('年代',era);
-era.innerHTML='<option value="">全部年代</option><option value="early">1700年以前</option><option value="18">1700—1799年</option><option value="late">1800年及以后</option><option value="unknown">年代未注明</option>';
-$('#lib-type').parentElement.insertAdjacentElement('afterend',eraLabel);
-era.onchange=()=>{page=1;load()};
-const hint=document.createElement('p');hint.className='status';
-hint.textContent='馆方接口单次查询最多浏览前 9984 件。选择年代或搜索可查看其他结果；年代按馆方最早创作年份划分。';
-$('#lib-form').insertAdjacentElement('afterend',hint);
-const baseQurl=qurl;
-qurl=()=>{
-const u=new URL(baseQurl());
-const n=3+Number(!!$('#lib-style').value)+Number(!!$('#lib-search').value.trim());
-const b=`query[bool][must][${n}][range][date_start]`;
-if(era.value==='early')u.searchParams.set(b+'[lt]',1700);
-if(era.value==='18'){u.searchParams.set(b+'[gte]',1700);u.searchParams.set(b+'[lt]',1800)}
-if(era.value==='late')u.searchParams.set(b+'[gte]',1800);
-if(era.value==='unknown')u.searchParams.set('query[bool][must_not][0][exists][field]','date_start');
-return u.toString();
-};
-let cursors=[0],lastId=0,totalCount=0;
-const dateQurl=qurl;
-qurl=()=>{
-const u=new URL(dateQurl());
-u.searchParams.set('page','1');
-u.searchParams.set('sort[0][id]','asc');
-const ids=Array.from(u.searchParams.keys(),k=>{const m=k.match(/^query\[bool\]\[must\]\[(\d+)\]/);return m?+m[1]:-1});
-const n=Math.max(-1,...ids)+1;
-if(cursors[page-1])u.searchParams.set(`query[bool][must][${n}][range][id][gt]`,cursors[page-1]);
-return u.toString();
-};
-$('#lib-next').onclick=()=>{if(page<pages&&lastId){cursors[page]=lastId;page++;load().then(()=>library.scrollIntoView());}};
-hint.textContent='按馆藏编号顺序连续浏览，数量和内容会随馆方更新。';
-load();
+function restart(){
+ filters=readFilters();page=1;cursors=[0];lastId=0;totalCount=0;countUncertain=false;nextAllowed=false;grid.replaceChildren();L('#lib-page').textContent='';load(1);
+}
+L('#lib-form').onsubmit=e=>{e.preventDefault();restart()};
+for(const id of ['type','style','era','medium'])L('#lib-'+id).addEventListener('change',restart);
+L('#lib-reset').onclick=()=>{L('#lib-form').reset();L('#lib-type').value='Painting';styleSelect.value='';mediumSelect.value='';restart()};
+L('#lib-prev').onclick=()=>{if(page>1)load(page-1,true)};
+L('#lib-next').onclick=()=>{if(nextAllowed&&lastId){cursors[page]=lastId;load(page+1,true)}};
+L('#lib-retry').onclick=()=>{if(failed)load(failed.target,failed.scroll)};
+load(1);loadStyleOptions();
 })();
+
 </script></body></html>
