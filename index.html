@@ -103,8 +103,8 @@ const ticket=++seq; msg.textContent='正在加载馆藏…'; grid.replaceChildre
 $('#lib-prev').disabled=true; $('#lib-next').disabled=true; $('#lib-page').textContent='';
 try{
 const r=await fetch(qurl()); if(!r.ok)throw Error(); const j=await r.json();
-if(ticket!==seq)return; pages=Math.max(1,j.pagination.total_pages||1);
-msg.textContent='共 '+j.pagination.total+' 件符合条件的馆藏';
+if(ticket!==seq)return; if(page===1)totalCount=j.pagination.total; lastId=j.data.length?j.data[j.data.length-1].id:0; pages=Math.max(1,page-1+(j.pagination.total_pages||1));
+msg.textContent='共 '+totalCount+' 件符合条件的馆藏';
 $('#lib-page').textContent=j.pagination.total?'第 '+page+' / '+pages+' 页':'无结果';
 $('#lib-prev').disabled=page<=1; $('#lib-next').disabled=page>=pages;
 j.data.filter(w=>w.is_public_domain&&w.image_id).forEach(card);
@@ -112,8 +112,40 @@ j.data.filter(w=>w.is_public_domain&&w.image_id).forEach(card);
 }
 $('#lib-form').onsubmit=e=>{e.preventDefault();page=1;load();};
 $('#lib-type').onchange=$('#lib-style').onchange=()=>{page=1;load();};
-$('#lib-prev').onclick=()=>{if(page>1){page--;load();library.scrollIntoView();}};
-$('#lib-next').onclick=()=>{if(page<pages){page++;load();library.scrollIntoView();}};
+$('#lib-prev').onclick=()=>{if(page>1){page--;load().then(()=>library.scrollIntoView());}};
+$('#lib-next').onclick=()=>{if(page<pages){page++;load().then(()=>library.scrollIntoView());}};
+const eraLabel=document.createElement('label'),era=document.createElement('select');
+eraLabel.append('年代',era);
+era.innerHTML='<option value="">全部年代</option><option value="early">1700年以前</option><option value="18">1700—1799年</option><option value="late">1800年及以后</option><option value="unknown">年代未注明</option>';
+$('#lib-type').parentElement.insertAdjacentElement('afterend',eraLabel);
+era.onchange=()=>{page=1;load()};
+const hint=document.createElement('p');hint.className='status';
+hint.textContent='馆方接口单次查询最多浏览前 9984 件。选择年代或搜索可查看其他结果；年代按馆方最早创作年份划分。';
+$('#lib-form').insertAdjacentElement('afterend',hint);
+const baseQurl=qurl;
+qurl=()=>{
+const u=new URL(baseQurl());
+const n=3+Number(!!$('#lib-style').value)+Number(!!$('#lib-search').value.trim());
+const b=`query[bool][must][${n}][range][date_start]`;
+if(era.value==='early')u.searchParams.set(b+'[lt]',1700);
+if(era.value==='18'){u.searchParams.set(b+'[gte]',1700);u.searchParams.set(b+'[lt]',1800)}
+if(era.value==='late')u.searchParams.set(b+'[gte]',1800);
+if(era.value==='unknown')u.searchParams.set('query[bool][must_not][0][exists][field]','date_start');
+return u.toString();
+};
+let cursors=[0],lastId=0,totalCount=0;
+const dateQurl=qurl;
+qurl=()=>{
+const u=new URL(dateQurl());
+u.searchParams.set('page','1');
+u.searchParams.set('sort[0][id]','asc');
+const ids=Array.from(u.searchParams.keys(),k=>{const m=k.match(/^query\[bool\]\[must\]\[(\d+)\]/);return m?+m[1]:-1});
+const n=Math.max(-1,...ids)+1;
+if(cursors[page-1])u.searchParams.set(`query[bool][must][${n}][range][id][gt]`,cursors[page-1]);
+return u.toString();
+};
+$('#lib-next').onclick=()=>{if(page<pages&&lastId){cursors[page]=lastId;page++;load().then(()=>library.scrollIntoView());}};
+hint.textContent='按馆藏编号顺序连续浏览，数量和内容会随馆方更新。';
 load();
 })();
 </script></body></html>
